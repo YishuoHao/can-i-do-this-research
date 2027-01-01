@@ -1,0 +1,150 @@
+{
+  "topic": "AI 辅助细胞分割｜还要手工描多少个细胞？",
+  "title": "Cellpose 2.0: how to train your own model",
+  "citation": "M. Pachitariu & C. Stringer · Nat. Methods 19, 1634–1641 (2022)",
+  "doi": "10.1038/s41592-022-01663-4",
+  "bottleneck": "一致的标注标准与独立测试集",
+  "conditions": "图像分析、交互式标注",
+  "compute": "RTX 2070 × 1",
+  "compute_basis": "reported",
+  "groups": [
+    {
+      "name": "显微图像与已有标注",
+      "items": [
+        {
+          "name": "组织荧光图像",
+          "source": "TissueNet",
+          "detail": "复用 6 类组织的显微图像及人工勾画的细胞轮廓。",
+          "level": 3
+        },
+        {
+          "name": "活细胞图像",
+          "source": "LIVECell",
+          "detail": "用 8 种细胞系的相差显微图像评估分割效果。",
+          "level": 3
+        },
+        {
+          "name": "预训练数据",
+          "source": "Cellpose",
+          "detail": "复用原有图像和标注，训练通用模型并比较标注风格。",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "name": "人工标注与时间投入",
+      "items": [
+        {
+          "name": "标注标准",
+          "source": "人工制定",
+          "detail": "明确哪些细胞要标、相邻细胞的边界画在哪里。",
+          "level": 3
+        },
+        {
+          "name": "交互式标注",
+          "source": "团队实测",
+          "detail": "预训练模型先画轮廓，标注者逐张纠错后再训练。",
+          "level": 3
+        },
+        {
+          "name": "人工工作量",
+          "source": "团队实测",
+          "detail": "两组示例各需 1 至 2 小时，手绘约 100 至 200 个区域。",
+          "level": 3
+        },
+        {
+          "name": "重复标注",
+          "source": "人工复核",
+          "detail": "同一人对翻转后的测试图再次标注，检查前后是否一致。",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "name": "训练软件与硬件",
+      "items": [
+        {
+          "name": "预训练模型",
+          "source": "作者公开",
+          "detail": "以 Cellpose 1.0 的 cyto 模型为起点，适配新图像。",
+          "level": 3
+        },
+        {
+          "name": "训练与标注工具",
+          "source": "开源软件",
+          "detail": "用 Cellpose 2.0 界面修正轮廓，用 Python 和 PyTorch 训练。",
+          "level": 3
+        },
+        {
+          "name": "图像风格分组",
+          "source": "开源算法",
+          "detail": "用 Leiden 算法将图像分成 9 组，分别训练专用模型。",
+          "level": 2
+        },
+        {
+          "name": "交互训练显卡",
+          "source": "原文实测",
+          "detail": "RTX 2070 单次重训少于 1 分钟，CPU 也可运行。",
+          "level": 2
+        },
+        {
+          "name": "图表制作",
+          "source": "开源软件",
+          "detail": "用 Jupyter Notebook 和 Matplotlib 绘制比较图。",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "name": "对照实验与独立验证",
+      "items": [
+        {
+          "name": "独立测试图",
+          "source": "团队标注",
+          "detail": "交互实验选两类图像，每类 5 张训练、3 张测试。",
+          "level": 3
+        },
+        {
+          "name": "全手工标注",
+          "source": "对照数据",
+          "detail": "5 张组织图全手工画 663 个区域，交互标注手绘 167 个。",
+          "level": 3
+        },
+        {
+          "name": "四组对照",
+          "source": "团队设计",
+          "detail": "比较两种训练起点与两种标注方式的四种组合。",
+          "level": 3
+        },
+        {
+          "name": "分割精度",
+          "source": "对照评估",
+          "detail": "对照人工标注，检查细胞轮廓的重叠程度、误检和漏检。",
+          "level": 3
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "name": "作者标注的 TissueNet 训练与测试样本",
+      "label": "Janelia Figshare · 20510016",
+      "url": "https://doi.org/10.6084/m9.figshare.20510016.v1"
+    },
+    {
+      "name": "TissueNet 组织荧光图像与标注",
+      "label": "DeepCell Datasets",
+      "url": "https://datasets.deepcell.org/data"
+    },
+    {
+      "name": "LIVECell 活细胞图像与标注",
+      "label": "Sartorius Research",
+      "url": "https://sartorius-research.github.io/LIVECell/"
+    },
+    {
+      "name": "Cellpose 训练图像与标注",
+      "label": "Cellpose · 需填写邮箱并同意条款",
+      "url": "https://www.cellpose.org/dataset"
+    }
+  ]
+}
