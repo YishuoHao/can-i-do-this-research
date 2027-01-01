@@ -15,7 +15,7 @@ from render_report import Layout, render, validate
 
 class ResourceReportTest(unittest.TestCase):
     def setUp(self):
-        self.report = json.loads((ROOT / "examples" / "campus.json").read_text("utf-8"))
+        self.report = json.loads((ROOT / "examples" / "ziter-2019.json").read_text("utf-8"))
 
     def test_extract_text_and_link(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -48,7 +48,10 @@ class ResourceReportTest(unittest.TestCase):
             with Image.open(out) as im:
                 self.assertEqual(im.format, "JPEG")
                 self.assertEqual(im.width, 3200)
-                first = im.height
+                sample_height = im.height
+            render(dict(self.report, datasets=[]), out)
+            with Image.open(out) as im:
+                self.assertLess(im.height, sample_height)
             self.report["datasets"] = [
                 dict(name="演示数据", label=f"Dataset {n}", url=f"https://example.org/{n}")
                 for n in range(4)
@@ -60,7 +63,7 @@ class ResourceReportTest(unittest.TestCase):
             )
             render(self.report, out)
             with Image.open(out) as im:
-                self.assertGreater(im.height, first)
+                self.assertGreater(im.height, sample_height)
                 self.assertEqual(im.info["dpi"], (300, 300))
 
     def test_short_columns_increase_with_level(self):

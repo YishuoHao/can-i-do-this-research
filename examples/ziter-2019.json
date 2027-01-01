@@ -1,0 +1,117 @@
+{
+  "topic": "夏天，树多的街区能凉快多少？",
+  "title": "Scale-dependent interactions between tree canopy cover and impervious surfaces reduce daytime urban heat during summer",
+  "citation": "Carly D. Ziter 等 · PNAS 116(15), 7575–7580 (2019)",
+  "doi": "10.1073/pnas.1817561116",
+  "bottleneck": "同步测温与米级地表覆盖图",
+  "conditions": "骑行实测、空间分析",
+  "compute": "办公电脑",
+  "compute_basis": "estimated",
+  "groups": [
+    {
+      "name": "骑行测温设备",
+      "items": [
+        {
+          "name": "车载测温装置",
+          "source": "团队组装",
+          "detail": "两套装置用充电电池供电，探头固定在自行车后架上。",
+          "level": 3
+        },
+        {
+          "name": "气温探头",
+          "source": "商用器件",
+          "detail": "109SS 探头配防辐射罩，离地 1.5 米，精度 ±0.1 °C。",
+          "level": 3
+        },
+        {
+          "name": "定位与记录",
+          "source": "商用器件",
+          "detail": "GPS16X-HVX 与 CR-850 每秒同步记录位置和气温。",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "name": "观测路线与固定参照点",
+      "items": [
+        {
+          "name": "日间骑行",
+          "source": "团队实测",
+          "detail": "在 10 条平均长 7 公里的路线上共骑行 64 次。",
+          "level": 3
+        },
+        {
+          "name": "固定测温点",
+          "source": "同步观测",
+          "detail": "用沿途读数减去市中心 5 个固定点同一时刻的均温。",
+          "level": 3
+        },
+        {
+          "name": "夜间骑行",
+          "source": "团队实测",
+          "detail": "日落两小时后，在其中 4 条路线上共骑行 12 次。",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "name": "街区地图与环境数据",
+      "items": [
+        {
+          "name": "树冠覆盖图",
+          "source": "合作提供",
+          "detail": "用航拍影像制成的米级树冠图，计算各点周围树冠占比。",
+          "level": 3
+        },
+        {
+          "name": "不透水面图",
+          "source": "团队制图",
+          "detail": "结合建筑轮廓和市政开放数据，标出屋顶、道路等区域。",
+          "level": 3
+        },
+        {
+          "name": "与水体的距离",
+          "source": "团队计算",
+          "detail": "计算测温点离水体有多远，区分湖泊与树木的影响。",
+          "level": 2
+        },
+        {
+          "name": "地形高程图",
+          "source": "公开数据",
+          "detail": "用 10 米分辨率的高程数据检验地势对气温的影响。",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "name": "空间分析与统计建模",
+      "items": [
+        {
+          "name": "覆盖率计算",
+          "source": "开源 QGIS",
+          "detail": "按 10、30、60、90 米四种半径统计两类覆盖率。",
+          "level": 3
+        },
+        {
+          "name": "气温模型",
+          "source": "R · mgcv",
+          "detail": "用广义加性模型分析树冠和不透水面如何共同影响气温。",
+          "level": 3
+        },
+        {
+          "name": "分组建模",
+          "source": "团队编程",
+          "detail": "将读数交错分成 100 组，分别建模后取预测均值。",
+          "level": 2
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "name": "美国麦迪逊市夏季骑行测温数据与分析脚本",
+      "label": "Environmental Data Initiative  ·  edi.314.2",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=edi.314.2"
+    }
+  ]
+}
