@@ -1,0 +1,159 @@
+{
+  "topic": "柔性钙钛矿太阳能电池弯折一万次，发电效率还剩多少？",
+  "title": "Hyperbranched polymer functionalized flexible perovskite solar cells with mechanical robustness and reduced lead leakage",
+  "citation": "Zhihao Li 等 · Nature Communications 14, 6451 (2023)",
+  "doi": "10.1038/s41467-023-41931-1",
+  "bottleneck": "界面材料合成与柔性电池制备",
+  "conditions": "实验室实验、有限元模拟",
+  "compute": "高性能办公电脑",
+  "compute_basis": "estimated",
+  "groups": [
+    {
+      "name": "基底与原料采购",
+      "items": [
+        {
+          "name": "导电基底",
+          "source": "商业采购",
+          "detail": "柔性电池用 PET/ITO 薄膜，刚性电池用 ITO 玻璃。",
+          "level": 3
+        },
+        {
+          "name": "聚合物原料",
+          "source": "阿拉丁",
+          "detail": "购入亚甲基双丙烯酰胺（MBA）及四种二胺。",
+          "level": 3
+        },
+        {
+          "name": "钙钛矿原料",
+          "source": "商业采购",
+          "detail": "采购 99.99% 碘化铅和 FAI、MABr、MACl 三种盐。",
+          "level": 3
+        },
+        {
+          "name": "电荷传输材料",
+          "source": "商业采购",
+          "detail": "购入氧化锡胶体与 Spiro-OMeTAD，分别制备电荷传输层。",
+          "level": 3
+        },
+        {
+          "name": "溶剂与添加剂",
+          "source": "商业采购",
+          "detail": "无水 DMF、DMSO 用于配液，Li-TFSI 与 tBP 用于掺杂。",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "name": "关键材料合成与电池制备",
+      "items": [
+        {
+          "name": "超支化聚合物",
+          "source": "团队合成",
+          "detail": "用 MBA 与己二胺合成 HDA-HBPs，洗涤后真空干燥。",
+          "level": 3
+        },
+        {
+          "name": "基底处理",
+          "source": "实验室处理",
+          "detail": "用超声清洗槽和紫外臭氧设备处理导电基底。",
+          "level": 2
+        },
+        {
+          "name": "氮气手套箱",
+          "source": "实验环境",
+          "detail": "在氮气中制备关键薄膜，完成弯折和光电测试。",
+          "level": 3
+        },
+        {
+          "name": "旋涂与退火",
+          "source": "团队制备",
+          "detail": "用旋涂机制备多层薄膜，对照组省去聚合物黏合层。",
+          "level": 3
+        },
+        {
+          "name": "金电极",
+          "source": "团队制备",
+          "detail": "热蒸镀制备 100 纳米金电极，金料来源未说明。",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "name": "发电效率、耐弯折性与铅泄漏",
+      "items": [
+        {
+          "name": "太阳光模拟器",
+          "source": "Newport",
+          "detail": "用标准电池校准 Sol3A 94063A 光源，模拟标准日照。",
+          "level": 3
+        },
+        {
+          "name": "数字源表",
+          "source": "Keithley",
+          "detail": "用 2400 型源表测电流与电压，计算光电转换效率。",
+          "level": 3
+        },
+        {
+          "name": "弯折测试仪",
+          "source": "商用设备",
+          "detail": "用 PR-BDM-100 按 3 毫米半径弯折 1 万次，定期测效率。",
+          "level": 3
+        },
+        {
+          "name": "铅含量测定",
+          "source": "ICP-MS",
+          "detail": "用电感耦合等离子体质谱仪测破损电池浸泡液的铅浓度。",
+          "level": 3
+        },
+        {
+          "name": "光照稳定性",
+          "source": "专用仪器",
+          "detail": "用 PR-SCCS-C8Q 连续跟踪电池最大功率点 500 小时。",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "name": "材料表征与失效分析",
+      "items": [
+        {
+          "name": "聚合物鉴定",
+          "source": "核磁与红外",
+          "detail": "核磁共振氢谱与红外光谱用于确认聚合物结构。",
+          "level": 2
+        },
+        {
+          "name": "界面断裂试验",
+          "source": "自制试样",
+          "detail": "另制双悬臂梁试样，结合高速摄影测定界面断裂能。",
+          "level": 3
+        },
+        {
+          "name": "黏合强度测试",
+          "source": "力学设备",
+          "detail": "用 CMT 5305 万能试验机测量搭接试片的剪切强度。",
+          "level": 2
+        },
+        {
+          "name": "扫描电镜",
+          "source": "商用仪器",
+          "detail": "用 JSM 6700F 对比弯折后两组薄膜的裂纹。",
+          "level": 2
+        },
+        {
+          "name": "应力模拟",
+          "source": "有限元法",
+          "detail": "用原子力显微镜和纳米压痕测弹性模量，模拟弯曲应力。",
+          "level": 2
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "name": "柔性钙钛矿电池的弯折循环、光电性能与铅泄漏数据",
+      "label": "Figshare · 10.6084/m9.figshare.24101076",
+      "url": "https://doi.org/10.6084/m9.figshare.24101076"
+    }
+  ]
+}
