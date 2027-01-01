@@ -4,9 +4,62 @@
 
 做一块能反复弯折的太阳能电池，哪些材料买得到，哪些得自己合成？一项研究里用到的地图数据能否公开获取？有了开源 AI 模型，还得手工描多少个细胞？这些决定选题能否做下去的细节，往往分散在论文的方法、图表、致谢和数据声明里。
 
-**Can I do this research?** 是一款帮助研究生评估选题可行性的 Codex Skill。给它一篇论文 PDF，它会梳理材料、数据、仪器、软件与算力需求，将资源的来源、用途和重要性整理成一张中文研究资源需求表（JPG）。选题时，你可以拿着这张表和导师逐项确认，哪些条件已经具备，哪些需要合作，缺了哪一项会让核心结论无法验证。
+**Can I do this research?** 是一款帮助研究生评估选题可行性的 AI 技能（Skill）。给它一篇论文 PDF，它会梳理材料、数据、仪器、软件与算力需求，将资源的来源、用途和重要性整理成一张中文研究资源需求表（JPG）。选题时，你可以拿着这张表和导师逐项确认，哪些条件已经具备，哪些需要合作，缺了哪一项会让核心结论无法验证。
 
-[下载 Skill](https://github.com/YishuoHao/can-i-do-this-research/releases/latest) · [安装与使用](#安装与使用) · [如何读表](#如何读表)
+[安装与使用](#安装与使用) · [查看三个案例](#真实案例) · [如何读表](#如何读表) · [下载 Skill](https://github.com/YishuoHao/can-i-do-this-research/releases/latest)
+
+## 安装与使用
+
+**1. 安装 Skill**
+
+请向你的 AI 助手（Codex、Claude Code 等）发送下面这段话。请确保助手可以联网、读写本地文件并运行命令。
+
+```text
+请帮我安装这个 Skill，让我在本机的所有项目中都能使用。
+https://github.com/YishuoHao/can-i-do-this-research/tree/main/skills/can-i-do-this-research
+请配置好依赖和中文字体，再用仓库中的 examples/li-2023.json 生成一张 JPG，确认中文显示正常。
+```
+
+**2. 分析论文**
+
+安装完成后，附上论文 PDF 或提供文件路径，发送下面这段话。
+
+```text
+请用 can-i-do-this-research 分析这篇论文，生成中文研究资源需求表（JPG）。
+开展这项研究，我最先要确认哪三个条件？
+```
+
+只打算分析公开数据？在提问末尾加一句“我只想用作者公开的数据重做分析，请按这个范围评估”。
+
+<details>
+<summary>手动安装与本地测试（可选）</summary>
+
+### 手动安装
+
+1. 从 [Releases](https://github.com/YishuoHao/can-i-do-this-research/releases/latest) 下载 `can-i-do-this-research-v*.zip` 并解压，或直接复制仓库中的 [技能文件夹](skills/can-i-do-this-research)。
+2. 把完整的 `can-i-do-this-research` 文件夹放入当前助手的个人技能目录。[Codex](https://developers.openai.com/codex/skills/) 使用 `~/.agents/skills/`，[Claude Code](https://code.claude.com/docs/en/skills) 使用 `~/.claude/skills/`。
+3. 进入该文件夹，在助手能使用的 Python 3.10+ 环境中运行 `python -m pip install -r requirements.txt`。确保有可用的中文字体，例如 Noto Sans SC。也可以用环境变量 `RESEARCH_FONT` 指定字体文件。
+4. 如果助手没有识别到新技能，重启助手后再试。也可以在 Codex 输入 `$can-i-do-this-research`，或在 Claude Code 输入 `/can-i-do-this-research`。
+
+### 本地测试
+
+如果已下载完整仓库，可在仓库根目录运行以下命令，重新生成三张示例报告并运行测试。
+
+```sh
+python -m pip install -r skills/can-i-do-this-research/requirements.txt
+python skills/can-i-do-this-research/scripts/render_report.py examples/li-2023.json -o output/li-2023.jpg
+python skills/can-i-do-this-research/scripts/render_report.py examples/ziter-2019.json -o output/ziter-2019.jpg
+python skills/can-i-do-this-research/scripts/render_report.py examples/cellpose-2022.json -o output/cellpose-2022.jpg
+python -m unittest discover -s tests
+```
+
+AI 助手负责阅读论文、判断资源与证据强度。`read_paper.py` 提取本地 PDF 的文字和链接，扫描件需另行识别。`render_report.py` 将[结构化清单](skills/can-i-do-this-research/references/report.md)排成中文 JPG。两个脚本均在本地运行，不上传文件，也不访问二维码中的网址。
+
+论文没有给出硬件规格时，算力档位来自任务规模估计，证据不足时标记为“信息不足”。公开数据入口以论文声明和核验结果为准，访问条件可能变化。
+
+</details>
+
+## 真实案例
 
 | 真实案例 | 选题前先确认什么？ | 高清报告 |
 | --- | --- | --- |
@@ -89,33 +142,3 @@
 | 辅助 | 影响补充分析、展示或拓展工作 |
 
 例如，验证电池能否经受一万次弯折，**必需**的是控制弯曲半径、重复弯折并复测效率的能力。扫描电镜有助于解释薄膜为何开裂，因此列为**重要**。表中的仪器型号来自原文，评估实验室条件时，也可以考虑能完成同等测量的设备。
-
-## 安装与使用
-
-1. 从 [Releases](https://github.com/YishuoHao/can-i-do-this-research/releases/latest) 下载 `can-i-do-this-research-v*.zip`，解压后将其中的 `can-i-do-this-research` 文件夹放入 `$CODEX_HOME/skills`，默认位置为 `~/.codex/skills`。也可以从本仓库直接复制 [技能目录](skills/can-i-do-this-research)。
-2. 在可供 Codex 使用的 Python 3.10+ 环境中进入技能目录，运行 `python -m pip install -r requirements.txt`。安装可显示中文的字体，例如 Noto Sans SC。可用 `RESEARCH_FONT` 指向本机字体文件。
-3. 重新打开 Codex，附上论文 PDF，试试下面的提问。一次给出多篇论文时，每篇单独生成一张 JPG。
-
-**评估整个选题**
-
-> 用 `$can-i-do-this-research` 分析这篇论文，生成研究资源需求表。哪些材料要自己制备？哪些数据需要合作获取？请指出最先要确认的三个条件。
-
-**只重做数据分析**
-
-> 用 `$can-i-do-this-research` 分析这篇论文。我只打算用作者公开的数据重做统计分析，请按这个范围重新评估资源的重要性，并说明还缺哪些文件或软件。
-
-## 本地试跑
-
-在仓库根目录中运行以下命令，用三份示例 JSON 重新生成报告并运行测试。
-
-```sh
-python -m pip install -r skills/can-i-do-this-research/requirements.txt
-python skills/can-i-do-this-research/scripts/render_report.py examples/li-2023.json -o output/li-2023.jpg
-python skills/can-i-do-this-research/scripts/render_report.py examples/ziter-2019.json -o output/ziter-2019.jpg
-python skills/can-i-do-this-research/scripts/render_report.py examples/cellpose-2022.json -o output/cellpose-2022.jpg
-python -m unittest discover -s tests
-```
-
-Codex 负责阅读论文、判断资源与证据强度。`read_paper.py` 提取本地 PDF 的文字和链接，扫描件需另行识别。`render_report.py` 将[结构化清单](skills/can-i-do-this-research/references/report.md)排成中文 JPG。两个脚本均在本地运行，不上传文件，也不访问二维码中的网址。
-
-论文没有给出硬件规格时，算力档位来自任务规模估计，证据不足时标记为“信息不足”。公开数据入口以论文声明和核验结果为准，访问条件可能变化。
