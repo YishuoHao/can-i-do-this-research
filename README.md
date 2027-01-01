@@ -25,8 +25,7 @@ https://github.com/YishuoHao/can-i-do-this-research/tree/main/skills/can-i-do-th
 安装完成后，附上论文 PDF 或提供文件路径，发送下面这段话。
 
 ```text
-请用 can-i-do-this-research 分析这篇论文，生成中文研究资源需求表（JPG）。
-开展这项研究，我最先要确认哪三个条件？
+请用 can-i-do-this-research 分析这篇论文，看看做这项研究需要哪些条件。
 ```
 
 只打算分析公开数据？在提问末尾加一句“我只想用作者公开的数据重做分析，请按这个范围评估”。
